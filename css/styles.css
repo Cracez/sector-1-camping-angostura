@@ -809,3 +809,204 @@ p {
     text-align: center;
   }
 }
+
+/* --------------------------------------------------------------------------
+14. Microinteracciones, Scroll Reveal y Lightbox
+   -------------------------------------------------------------------------- */
+.site-header {
+  transition: min-height 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(247, 245, 240, 0.98);
+  box-shadow: 0 8px 24px rgba(33, 25, 21, 0.08);
+}
+
+.site-header.is-scrolled .header-inner {
+  min-height: 64px;
+}
+
+.btn {
+  box-shadow: 0 1px 2px rgba(33, 25, 21, 0.06);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 66, 105, 0.14);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn .btn-icon {
+  transition: transform 0.2s ease;
+}
+
+.btn:hover .btn-icon {
+  transform: scale(1.06);
+}
+
+.card,
+.highlights-list {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 66, 105, 0.24);
+  box-shadow: 0 12px 26px rgba(33, 25, 21, 0.07);
+}
+
+.media-frame img {
+  transition: transform 0.45s ease;
+}
+
+.modality-card:hover .card-media img,
+.hero-media:hover img {
+  transform: scale(1.03);
+}
+
+.icon-box {
+  transition: transform 0.25s ease;
+}
+
+.amenity-card:hover .icon-box,
+.rule-card:hover .icon-box {
+  transform: translateY(-2px) scale(1.04);
+}
+
+/* Revelado suave al hacer scroll */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Transición suave al filtrar galería */
+.gallery-item {
+  cursor: pointer;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.gallery-item.is-entering {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+/* Pulso y tooltip del botón flotante de WhatsApp */
+@keyframes wa-soft-pulse {
+  0%, 82%, 100% {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18), 0 0 0 0 rgba(37, 211, 102, 0.45);
+  }
+  90% {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18), 0 0 0 10px rgba(37, 211, 102, 0);
+  }
+}
+
+.whatsapp-float {
+  position: fixed;
+  animation: wa-soft-pulse 6s infinite;
+}
+
+@media (hover: hover) and (min-width: 768px) {
+  .whatsapp-float::before {
+    content: "Escríbenos por WhatsApp";
+    position: absolute;
+    right: calc(100% + 12px);
+    padding: 7px 12px;
+    border-radius: var(--radius-btn);
+    background-color: var(--color-text-ink);
+    color: var(--color-white);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .whatsapp-float:hover::before {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Visor ampliado (<dialog>) */
+.gallery-lightbox {
+  max-width: min(920px, 92vw);
+  width: 100%;
+  padding: 20px;
+  border: 0;
+  border-radius: var(--radius-media);
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-ink);
+  box-shadow: 0 24px 60px rgba(33, 25, 21, 0.35);
+}
+
+.gallery-lightbox::backdrop {
+  background-color: rgba(33, 25, 21, 0.72);
+  backdrop-filter: blur(5px);
+}
+
+.lightbox-close {
+  position: sticky;
+  float: right;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border-subtle-12);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bg-cream);
+  color: var(--color-text-ink);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox-figure {
+  margin: 0;
+}
+
+.lightbox-figure img {
+  display: block;
+  width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  border-radius: var(--radius-card);
+}
+
+.lightbox-figure figcaption {
+  margin-top: 12px;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal],
+  [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .btn,
+  .card,
+  .media-frame img,
+  .gallery-item,
+  .whatsapp-float,
+  .site-header {
+    transition: none;
+    animation: none;
+  }
+}
