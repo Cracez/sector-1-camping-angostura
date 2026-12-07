@@ -22,6 +22,30 @@
     <meta property="og:url" content="https://sector-1-camping-angostura.vercel.app/" />
     <meta property="og:image" content="https://sector-1-camping-angostura.vercel.app/assets/img/hero-lago-rapel.jpg" />
 
+    <!-- Datos estructurados (SEO Local) -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Campground",
+            "name": "Sector 1 de Camping Angostura",
+            "description": "Sitios de camping con sombra natural, cabañas equipadas y acceso directo al Lago Rapel en El Manzano, Las Cabras.",
+            "url": "https://sector-1-camping-angostura.vercel.app/",
+            "image": "https://sector-1-camping-angostura.vercel.app/assets/img/hero-lago-rapel.jpg",
+            "telephone": "+56985823822",
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "El Manzano, Las Cabras",
+                "addressRegion": "O'Higgins",
+                "addressCountry": "CL"
+            },
+            "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": -34.144478,
+                "longitude": -71.369186
+            }
+        }
+    </script>
+
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
     <link rel="apple-touch-icon" href="assets/icons/favicon.svg" />
@@ -35,18 +59,20 @@
     <link rel="stylesheet" href="css/styles.css" />
 
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M4HGW6VN"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5EYRT0PM42"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
         gtag('js', new Date());
-        gtag('config', 'G-5EYRT0PM42', { send_page_view: false });
+        gtag('config', 'G-5EYRT0PM42');
     </script>
 </head>
 
 <body id="top">
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
     <!-- Cabecera y menú principal -->
-    <header class="site-header" id="inicio">
+    <header class="site-header">
         <div class="container header-inner">
             <a href="#top" class="brand-logo scroll-top-trigger" aria-label="Sector 1 de Camping Angostura">
                 <img src="assets/logo-angostura.svg" alt="Sector 1 de Camping Angostura" />
@@ -83,7 +109,7 @@
         </nav>
     </header>
 
-    <main>
+    <main id="main-content">
         <!-- Hero principal -->
         <section class="hero-section" id="el-lugar" aria-labelledby="hero-title">
             <div class="container hero-grid">
@@ -107,7 +133,8 @@
                 </div>
 
                 <figure class="hero-media media-frame">
-                    <img src="assets/img/hero-lago-rapel.jpg" alt="Muelle y vista del Lago Rapel en Sector 1" />
+                    <img src="assets/img/hero-lago-rapel.jpg" alt="Muelle y vista del Lago Rapel en Sector 1"
+                        width="750" height="1000" decoding="async" fetchpriority="high" />
                 </figure>
             </div>
 
@@ -148,12 +175,13 @@
                     <article class="card modality-card">
                         <figure class="card-media media-frame">
                             <img src="assets/img/sitios-camping.jpg"
-                                alt="Sitios de camping con sombra y árboles junto al agua" />
+                                alt="Sitios de camping con sombra y árboles junto al agua"
+                                width="750" height="1000" loading="lazy" decoding="async" />
                         </figure>
                         <div class="card-body">
                             <div class="badge-group">
-                                <span class="badge badge-nature">Aire libre</span>
-                                <span class="badge badge-nature">Sombra natural</span>
+                                <span class="badge">Aire libre</span>
+                                <span class="badge">Sombra natural</span>
                             </div>
                             <h3>Sitios de Camping</h3>
                             <ul class="feature-list">
@@ -185,12 +213,13 @@
                     <article class="card modality-card">
                         <figure class="card-media media-frame">
                             <img src="assets/img/cabanas-equipadas.jpg"
-                                alt="Cabañas equipadas en Sector 1 Camping Angostura" />
+                                alt="Cabañas equipadas en Sector 1 Camping Angostura"
+                                width="750" height="1000" loading="lazy" decoding="async" />
                         </figure>
                         <div class="card-body">
                             <div class="badge-group">
-                                <span class="badge badge-lake">Comodidad</span>
-                                <span class="badge badge-lake">Descanso</span>
+                                <span class="badge">Comodidad</span>
+                                <span class="badge">Descanso</span>
                             </div>
                             <h3>Cabañas Equipadas</h3>
                             <ul class="feature-list">
@@ -297,37 +326,66 @@
                 </header>
 
                 <div class="gallery-filters" role="group" aria-label="Filtrar galería">
-                    <button type="button" class="filter-pill is-active" data-filter="all">Todas</button>
-                    <button type="button" class="filter-pill" data-filter="agua">Agua y vista</button>
-                    <button type="button" class="filter-pill" data-filter="camping">Sitios y camping</button>
-                    <button type="button" class="filter-pill" data-filter="cabanas">Cabañas</button>
+                    <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">Todas</button>
+                    <button type="button" class="filter-pill" data-filter="agua" aria-pressed="false">Agua y vista</button>
+                    <button type="button" class="filter-pill" data-filter="camping" aria-pressed="false">Sitios y camping</button>
+                    <button type="button" class="filter-pill" data-filter="cabanas" aria-pressed="false">Cabañas</button>
                 </div>
 
                 <div class="gallery-grid">
                     <figure class="gallery-item" data-category="agua">
-                        <img src="assets/img/galeria-agua-1.png"
-                            alt="Vista panorámica del Lago Rapel con reflejos en el agua y cerros al fondo"
-                            loading="lazy" />
+                        <button type="button" class="gallery-trigger"
+                            aria-label="Ampliar foto: Vista panorámica del Lago Rapel con reflejos en el agua y cerros al fondo">
+                            <img src="assets/img/galeria-agua-1.png"
+                                alt="Vista panorámica del Lago Rapel con reflejos en el agua y cerros al fondo"
+                                width="628" height="360" loading="lazy" decoding="async" />
+                            <span class="gallery-zoom-hint" aria-hidden="true">Ampliar</span>
+                        </button>
                     </figure>
                     <figure class="gallery-item" data-category="camping">
-                        <img src="assets/img/galeria-camping-2.jpg"
-                            alt="Sitio de camping con toldo, mesa, quincho y vista al lago" loading="lazy" />
+                        <button type="button" class="gallery-trigger"
+                            aria-label="Ampliar foto: Sitio de camping con toldo, mesa, quincho y vista al lago">
+                            <img src="assets/img/galeria-camping-2.jpg"
+                                alt="Sitio de camping con toldo, mesa, quincho y vista al lago"
+                                width="750" height="1000" loading="lazy" decoding="async" />
+                            <span class="gallery-zoom-hint" aria-hidden="true">Ampliar</span>
+                        </button>
                     </figure>
                     <figure class="gallery-item" data-category="camping">
-                        <img src="assets/img/galeria-camping-1.jpg"
-                            alt="Zona de camping con árboles frondosos, pasto y toldos" loading="lazy" />
+                        <button type="button" class="gallery-trigger"
+                            aria-label="Ampliar foto: Zona de camping con árboles frondosos, pasto y toldos">
+                            <img src="assets/img/galeria-camping-1.jpg"
+                                alt="Zona de camping con árboles frondosos, pasto y toldos"
+                                width="750" height="1000" loading="lazy" decoding="async" />
+                            <span class="gallery-zoom-hint" aria-hidden="true">Ampliar</span>
+                        </button>
                     </figure>
                     <figure class="gallery-item" data-category="cabanas">
-                        <img src="assets/img/galeria-cabanas-2.jpg"
-                            alt="Dormitorio matrimonial con luz natural en cabaña" loading="lazy" />
+                        <button type="button" class="gallery-trigger"
+                            aria-label="Ampliar foto: Dormitorio matrimonial con luz natural en cabaña">
+                            <img src="assets/img/galeria-cabanas-2.jpg"
+                                alt="Dormitorio matrimonial con luz natural en cabaña"
+                                width="750" height="1000" loading="lazy" decoding="async" />
+                            <span class="gallery-zoom-hint" aria-hidden="true">Ampliar</span>
+                        </button>
                     </figure>
                     <figure class="gallery-item" data-category="cabanas">
-                        <img src="assets/img/galeria-cabanas-1.jpg"
-                            alt="Cocina y comedor equipados en cabaña de Sector 1" loading="lazy" />
+                        <button type="button" class="gallery-trigger"
+                            aria-label="Ampliar foto: Cocina y comedor equipados en cabaña de Sector 1">
+                            <img src="assets/img/galeria-cabanas-1.jpg"
+                                alt="Cocina y comedor equipados en cabaña de Sector 1"
+                                width="750" height="1000" loading="lazy" decoding="async" />
+                            <span class="gallery-zoom-hint" aria-hidden="true">Ampliar</span>
+                        </button>
                     </figure>
                     <figure class="gallery-item" data-category="agua">
-                        <img src="assets/img/galeria-agua-2.png" alt="Lago Rapel con kayak y muelle frente a los cerros"
-                            loading="lazy" />
+                        <button type="button" class="gallery-trigger"
+                            aria-label="Ampliar foto: Lago Rapel con kayak y muelle frente a los cerros">
+                            <img src="assets/img/galeria-agua-2.png"
+                                alt="Lago Rapel con kayak y muelle frente a los cerros"
+                                width="628" height="360" loading="lazy" decoding="async" />
+                            <span class="gallery-zoom-hint" aria-hidden="true">Ampliar</span>
+                        </button>
                     </figure>
                 </div>
             </div>
@@ -434,7 +492,7 @@
                             <img src="assets/icons/white-map-pin-icon.svg" alt="" class="btn-icon" aria-hidden="true" />
                             <span>Abrir en Google Maps</span>
                         </a>
-                        <a href="https://waze.com/ul?q=El+Manzano+Las+Cabras+Lago+Rapel&navigate=yes" target="_blank"
+                        <a href="https://waze.com/ul?ll=-34.144478,-71.369186&navigate=yes" target="_blank"
                             rel="noopener noreferrer" class="btn btn-secondary">
                             <img src="assets/icons/waze-icon.svg" alt="" class="btn-icon" aria-hidden="true" />
                             <span>Abrir en Waze</span>
@@ -474,7 +532,7 @@
 
                     <article class="card rule-card">
                         <div class="icon-box">
-                            <img src="assets/icons/rules-plug-icon.svg" alt="" aria-hidden="true" />
+                            <img src="assets/icons/equip-plug-icon.svg" alt="" aria-hidden="true" />
                         </div>
                         <h3>Uso eficiente de agua y electricidad</h3>
                         <p>Cuidar los recursos disponibles y utilizar las conexiones de forma responsable.</p>
@@ -490,7 +548,7 @@
 
                     <article class="card rule-card">
                         <div class="icon-box">
-                            <img src="assets/icons/rules-flame-icon.svg" alt="" aria-hidden="true" />
+                            <img src="assets/icons/equip-flame-icon.svg" alt="" aria-hidden="true" />
                         </div>
                         <h3>Fuego en zonas y horarios permitidos</h3>
                         <p>Encender fuego solo donde corresponda y tomar precauciones en todo momento.</p>
@@ -556,8 +614,7 @@
                             target="_blank" rel="noopener noreferrer">+56 9 8582 3822</a>
                     </li>
                     <li>
-                        <a href="https://www.google.com/maps/search/?api=1&query=Sector+1+Camping+Angostura+El+Manzano+Las+Cabras"
-                            target="_blank" rel="noopener noreferrer">
+                        <a href="https://maps.app.goo.gl/iDB41wYheAsduRsMA" target="_blank" rel="noopener noreferrer">
                             Ver ubicación en Google Maps
                         </a>
                     </li>
@@ -584,11 +641,20 @@
 
     <!-- Visor ampliado de galería -->
     <dialog class="gallery-lightbox" id="gallery-lightbox" aria-label="Vista ampliada de fotografía">
-        <button type="button" class="lightbox-close" aria-label="Cerrar imagen">&times;</button>
-        <figure class="lightbox-figure">
-            <img src="" alt="" id="lightbox-img" />
-            <figcaption id="lightbox-caption"></figcaption>
-        </figure>
+        <div class="lightbox-header">
+            <span class="lightbox-counter" id="lightbox-counter" aria-live="polite"></span>
+            <button type="button" class="lightbox-close" aria-label="Cerrar imagen">&times;</button>
+        </div>
+        <div class="lightbox-stage">
+            <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev"
+                aria-label="Foto anterior">&#8249;</button>
+            <figure class="lightbox-figure">
+                <img alt="" id="lightbox-img" />
+                <figcaption id="lightbox-caption"></figcaption>
+            </figure>
+            <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next"
+                aria-label="Siguiente foto">&#8250;</button>
+        </div>
     </dialog>
 
     <script src="js/main.js"></script>
