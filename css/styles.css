@@ -65,7 +65,8 @@ p {
   outline-offset: 3px;
 }
 
-.cta-banner :is(a, button):focus-visible,
+.hero-stage :is(a, button):focus-visible,
+.cta-banner-section :is(a, button):focus-visible,
 .site-footer :is(a, button):focus-visible {
   outline-color: var(--color-white);
 }
@@ -241,6 +242,12 @@ section[id] {
   }
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .header-cta {
   min-height: var(--btn-height-nav);
   min-width: 156px;
@@ -368,34 +375,120 @@ section[id] {
 /* --------------------------------------------------------------------------
 3. Hero y Barra de Atributos
    -------------------------------------------------------------------------- */
-.hero-grid {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
+.hero-section {
+  padding-top: 0;
+  padding-bottom: 0;
+  background-color: var(--color-bg-cream);
+}
+
+.hero-stage {
+  position: relative;
+  width: 100%;
+  min-height: clamp(540px, 74vh, 690px);
+  display: flex;
   align-items: center;
-  gap: var(--grid-gap);
+  overflow: hidden;
+  background-color: var(--color-text-ink);
+  color: var(--color-white);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-bg-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+  will-change: transform;
+}
+
+@media (min-width: 961px) and (pointer: fine) {
+  .hero-bg-img {
+    transform: translate3d(0, var(--hero-parallax, 0px), 0) scale(1.08);
+  }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    95deg,
+    rgba(20, 17, 15, 0.84) 0%,
+    rgba(20, 17, 15, 0.66) 44%,
+    rgba(20, 17, 15, 0.24) 72%,
+    rgba(20, 17, 15, 0.08) 100%
+  );
+}
+
+.hero-stage-inner {
+  position: relative;
+  z-index: 2;
+  padding-block: 72px;
 }
 
 .hero-content {
-  grid-column: span 6;
+  max-width: 580px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(247, 245, 240, 0.92);
+}
+
+.hero-eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-brand-sun);
+}
+
+.hero-stage h1 {
+  color: var(--color-white);
+  text-shadow: 0 2px 18px rgba(20, 17, 15, 0.28);
 }
 
 .hero-lead {
-  margin-top: 20px;
-  max-width: 500px;
-  color: var(--color-text-muted);
+  margin-top: 18px;
+  max-width: 520px;
+  color: rgba(247, 245, 240, 0.92);
   font-size: var(--text-lg);
 }
 
 .hero-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 180px));
-  gap: 16px;
-  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
 }
 
-.hero-media {
-  grid-column: span 6;
-  aspect-ratio: 4 / 3;
+.hero-actions .btn {
+  min-width: 172px;
+}
+
+.btn-hero-ghost {
+  background-color: rgba(20, 17, 15, 0.36);
+  backdrop-filter: blur(6px);
+  color: var(--color-white);
+  border: var(--border-width) solid rgba(255, 255, 255, 0.72);
+}
+
+@media (hover: hover) {
+  .btn-hero-ghost:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+    border-color: var(--color-white);
+  }
 }
 
 .media-frame img {
@@ -404,13 +497,14 @@ section[id] {
 
 @media (hover: hover) {
   .modality-card:hover .card-media img,
-  .hero-media:hover img {
+  .modality-card:hover .card-media.is-revealed img {
     transform: scale(1.03);
   }
 }
 
 .highlights-bar {
-  margin-top: 48px;
+  margin-top: 0;
+  padding-block: 20px;
 }
 
 .highlights-list {
@@ -446,6 +540,11 @@ section[id] {
 /* --------------------------------------------------------------------------
 4. Modalidades de Estadía (2 columnas)
    -------------------------------------------------------------------------- */
+.modalities-section {
+  background-color: var(--color-bg-surface);
+  border-block: var(--border-width) solid var(--border-subtle-12);
+}
+
 .modalities-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -459,7 +558,7 @@ section[id] {
 }
 
 .card-media {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   border-radius: var(--radius-card);
   background-color: var(--color-bg-tint);
 }
@@ -522,37 +621,51 @@ section[id] {
 }
 
 /* --------------------------------------------------------------------------
-5. Equipamiento del Recinto (Grilla 3x2)
+5. Equipamiento del Recinto (Banda compacta de servicios 3x2)
    -------------------------------------------------------------------------- */
+.amenities-section {
+  background-color: var(--color-bg-tint);
+}
+
 .amenities-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--grid-gap);
+  gap: 28px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.amenity-card {
-  padding: 24px;
+.amenity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: var(--border-width) solid var(--border-subtle-12);
 }
 
-.icon-box {
+.amenity-icon {
   display: inline-flex;
-  margin-bottom: 12px;
+  flex-shrink: 0;
   transition: transform var(--duration-base) var(--ease-standard);
 }
 
+.amenity-icon img {
+  display: block;
+}
+
 @media (hover: hover) {
-  .amenity-card:hover .icon-box,
-  .rule-card:hover .icon-box {
+  .amenity-item:hover .amenity-icon {
     transform: translateY(-2px) scale(1.04);
   }
 }
 
-.amenity-card h3 {
+.amenity-copy h3 {
   font-size: var(--text-lg);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
-.amenity-card p {
+.amenity-copy p {
   color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
@@ -560,6 +673,10 @@ section[id] {
 /* --------------------------------------------------------------------------
 6. Galería de Fotos (Filtros + Mosaico Asimétrico de 12 columnas)
    -------------------------------------------------------------------------- */
+.gallery-section {
+  background-color: var(--color-bg-cream);
+}
+
 .gallery-filters {
   display: flex;
   flex-wrap: wrap;
@@ -661,7 +778,8 @@ section[id] {
 }
 
 @media (hover: hover) {
-  .gallery-trigger:hover img {
+  .gallery-trigger:hover img,
+  .gallery-item.is-revealed .gallery-trigger:hover img {
     transform: scale(1.03);
   }
 
@@ -699,6 +817,11 @@ section[id] {
 /* --------------------------------------------------------------------------
 7. Testimonios (Grilla 2x2)
    -------------------------------------------------------------------------- */
+.testimonials-section {
+  background-color: var(--color-bg-tint);
+  border-block: var(--border-width) solid var(--border-subtle-12);
+}
+
 .testimonials-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -778,6 +901,10 @@ section[id] {
 /* --------------------------------------------------------------------------
 8. Cómo Llegar (6 columnas texto/botones + 6 columnas mapa)
    -------------------------------------------------------------------------- */
+.location-section {
+  background-color: var(--color-bg-surface);
+}
+
 .location-grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -835,41 +962,85 @@ section[id] {
 }
 
 /* --------------------------------------------------------------------------
-9. Reglamento y Convivencia (Grilla 2x2)
+9. Reglamento y Convivencia (Lista editorial numerada 2x2)
    -------------------------------------------------------------------------- */
-.rules-grid {
+.rules-section {
+  background-color: var(--color-bg-cream);
+  border-top: var(--border-width) solid var(--border-subtle-12);
+}
+
+.rules-list {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--grid-gap);
+  gap: 28px 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.rule-card {
-  padding: 24px 28px;
+.rule-item {
+  padding-top: 20px;
+  border-top: var(--border-width) solid var(--border-subtle-12);
 }
 
-.rule-card h3 {
+.rule-number {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  color: var(--color-brand-lake);
+}
+
+.rule-number::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 24px;
+  height: 2px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-brand-sun);
+}
+
+.rule-item h3 {
   font-size: var(--text-lg);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
-.rule-card p {
+.rule-item p {
   color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
 
 /* --------------------------------------------------------------------------
-10. Banner CTA Final
+10. Banner CTA Final (Banda completa en azul lago)
    -------------------------------------------------------------------------- */
-.cta-banner {
-  padding: 56px 32px;
+.cta-banner-section {
   background-color: var(--color-brand-lake);
-  border-radius: var(--radius-media);
-  text-align: center;
   color: var(--color-white);
 }
 
+.cta-banner {
+  max-width: 680px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.cta-accent-line {
+  display: inline-block;
+  width: 40px;
+  height: 3px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-brand-sun);
+}
+
 .eyebrow-light {
-  color: rgba(247, 245, 240, 0.8);
+  color: rgba(247, 245, 240, 0.82);
 }
 
 .cta-banner h2 {
@@ -881,6 +1052,51 @@ section[id] {
   margin: 14px auto 28px;
   color: rgba(247, 245, 240, 0.9);
   font-size: var(--text-base);
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 24px;
+}
+
+.cta-phone-link {
+  color: var(--color-white);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  padding-bottom: 2px;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .cta-phone-link:hover {
+    border-bottom-color: var(--color-white);
+  }
+}
+
+.cta-whatsapp-fallback {
+  margin-top: 20px;
+  color: rgba(247, 245, 240, 0.82);
+  font-size: var(--text-sm);
+}
+
+.cta-whatsapp-fallback a {
+  color: var(--color-white);
+  font-weight: var(--weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  .cta-whatsapp-fallback a:hover {
+    opacity: 0.85;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1073,17 +1289,22 @@ section[id] {
 13. Responsive (Tablet y Móvil)
    -------------------------------------------------------------------------- */
 @media (max-width: 960px) {
-  .main-nav,
-  .header-cta {
+  .main-nav {
     display: none;
+  }
+
+  .header-cta {
+    min-width: auto;
+    min-height: 40px;
+    padding-inline: 14px;
+    font-size: var(--text-sm);
+    white-space: nowrap;
   }
 
   .menu-toggle {
     display: inline-flex;
   }
 
-  .hero-content,
-  .hero-media,
   .location-info,
   .location-map {
     grid-column: span 12;
@@ -1106,6 +1327,32 @@ section[id] {
   }
 }
 
+@media (max-width: 768px) {
+  .hero-stage {
+    min-height: 580px;
+    align-items: flex-end;
+  }
+
+  .hero-bg-img {
+    object-position: 62% 45%;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(20, 17, 15, 0.22) 0%,
+      rgba(20, 17, 15, 0.50) 36%,
+      rgba(20, 17, 15, 0.86) 68%,
+      rgba(20, 17, 15, 0.95) 100%
+    );
+  }
+
+  .hero-stage-inner {
+    padding-top: 150px;
+    padding-bottom: 36px;
+  }
+}
+
 @media (max-width: 640px) {
   :root {
     --space-nav-to-hero: 36px;
@@ -1113,25 +1360,39 @@ section[id] {
     --space-section-lg: 64px;
   }
 
-  .hero-actions,
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .hero-actions .btn {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .highlights-bar {
+    padding-block: 16px;
+  }
+
   .highlights-list,
   .modalities-grid,
   .amenities-grid,
   .testimonials-grid,
   .location-actions,
-  .rules-grid,
+  .rules-list,
   .footer-grid {
     grid-template-columns: 1fr;
   }
 
-  .gallery-item:nth-child(n),
-  .gallery-grid.is-filtered .gallery-item:not(.is-hidden) {
-    grid-column: span 12;
-    height: 220px;
+  .gallery-grid {
+    gap: 12px;
   }
 
-  .cta-banner {
-    padding: 40px 20px;
+  .gallery-item:nth-child(n),
+  .gallery-grid.is-filtered .gallery-item:not(.is-hidden) {
+    grid-column: span 6;
+    height: 175px;
   }
 
   .footer-bottom {
@@ -1140,19 +1401,61 @@ section[id] {
   }
 }
 
+@media (max-width: 420px) {
+  .header-inner {
+    padding-inline: 16px;
+    gap: 8px;
+  }
+
+  .brand-logo img {
+    height: 32px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .header-cta {
+    min-height: 38px;
+    padding-inline: 10px;
+    font-size: 0.8125rem;
+    gap: 5px;
+  }
+
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+  }
+}
+
 /* --------------------------------------------------------------------------
 14. Scroll Reveal y Lightbox
    -------------------------------------------------------------------------- */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.55s var(--ease-standard),
-    transform 0.55s var(--ease-standard);
+  transform: translateY(12px);
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-reveal].is-revealed {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Cortina editorial fotográfica (solo bajo el pliegue)
+   El clip-path se aplica al <img> para que el contenedor observado por
+   IntersectionObserver conserve siempre su caja completa sin bloquearse. */
+[data-curtain] img {
+  clip-path: inset(0 0 100% 0);
+  transform: scale(1.06);
+  transition: clip-path 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-curtain].is-revealed img {
+  clip-path: inset(0 0 0 0);
+  transform: scale(1);
 }
 
 @keyframes lightbox-in {
@@ -1319,12 +1622,26 @@ section[id] {
     transition: none;
   }
 
+  [data-curtain],
+  [data-curtain] img,
+  [data-curtain].is-revealed,
+  [data-curtain].is-revealed img {
+    clip-path: none;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-bg-img {
+    transform: none !important;
+    will-change: auto;
+  }
+
   .skip-link,
   .btn,
   .btn .btn-icon,
   .card,
   .media-frame img,
-  .icon-box,
+  .amenity-icon,
   .nav-list a,
   .nav-list a::after,
   .menu-toggle,
@@ -1337,6 +1654,8 @@ section[id] {
   .gallery-item,
   .gallery-trigger img,
   .gallery-zoom-hint,
+  .cta-phone-link,
+  .cta-whatsapp-fallback a,
   .footer-col a,
   .footer-bottom a,
   .whatsapp-float,

@@ -27,6 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (shouldShow) {
           item.classList.remove("is-hidden");
+          item.classList.add("is-revealed");
           if (!prefersReducedMotion) {
             item.classList.add("is-entering");
             requestAnimationFrame(() => {
@@ -236,13 +237,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 7. Revelado progresivo al entrar en pantalla (sin heredar delay en hover)
   const revealTargets = document.querySelectorAll(
-    ".section-header, .highlights-list, .modality-card, .amenity-card, .testimonial-card, .location-info, .location-map, .rule-card, .cta-banner"
+    ".section-header, .modality-card, .amenity-item, .testimonial-card, .testimonials-footer, .location-info, .location-map, .rule-item, .cta-banner"
   );
 
   if (prefersReducedMotion || !("IntersectionObserver" in window)) {
     revealTargets.forEach((el) => el.classList.add("is-revealed"));
   } else {
-    const cardSelector = ".modality-card, .amenity-card, .testimonial-card, .rule-card";
+    const cardSelector = ".modality-card, .testimonial-card, .amenity-item, .rule-item";
     revealTargets.forEach((el) => {
       el.setAttribute("data-reveal", "");
       if (el.matches(cardSelector) && el.parentElement) {
@@ -269,10 +270,71 @@ document.addEventListener("DOMContentLoaded", () => {
           revealObserver.unobserve(target);
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.04, rootMargin: "0px 0px 40px 0px" }
     );
 
     revealTargets.forEach((el) => revealObserver.observe(el));
+  }
+
+  // 7b. Cortina editorial fotográfica (clip-path + contra-escala GPU bajo el pliegue)
+  const curtainTargets = document.querySelectorAll(".card-media, .gallery-item");
+
+  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+    curtainTargets.forEach((el) => el.classList.add("is-revealed"));
+  } else {
+    curtainTargets.forEach((el) => {
+      el.setAttribute("data-curtain", "");
+    });
+
+    const curtainObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-revealed");
+          curtainObserver.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.04, rootMargin: "0px 0px 40px 0px" }
+    );
+
+    curtainTargets.forEach((el) => curtainObserver.observe(el));
+  }
+
+  // 7c. Parallax leve en scroll sobre la imagen del Hero (solo escritorio)
+  const heroStage = document.querySelector(".hero-stage");
+  const heroBgImg = document.querySelector(".hero-bg-img");
+
+  if (heroStage && heroBgImg && !prefersReducedMotion) {
+    const heroDesktopMedia = window.matchMedia("(min-width: 961px) and (pointer: fine)");
+    let heroTicking = false;
+
+    const updateHeroParallax = () => {
+      heroTicking = false;
+      if (!heroDesktopMedia.matches) {
+        heroBgImg.style.setProperty("--hero-parallax", "0px");
+        return;
+      }
+      if (window.scrollY <= heroStage.offsetHeight) {
+        const offset = Math.min(window.scrollY * 0.14, 48);
+        heroBgImg.style.setProperty("--hero-parallax", `${offset.toFixed(1)}px`);
+      }
+    };
+
+    const onHeroScroll = () => {
+      if (!heroTicking && heroDesktopMedia.matches) {
+        heroTicking = true;
+        requestAnimationFrame(updateHeroParallax);
+      }
+    };
+
+    updateHeroParallax();
+    window.addEventListener("scroll", onHeroScroll, { passive: true });
+
+    if (typeof heroDesktopMedia.addEventListener === "function") {
+      heroDesktopMedia.addEventListener("change", updateHeroParallax);
+    } else if (typeof heroDesktopMedia.addListener === "function") {
+      heroDesktopMedia.addListener(updateHeroParallax);
+    }
   }
 
   // 8. Registrar clics en botones de llamada y WhatsApp en GA4 (delegado)
