@@ -17,6 +17,11 @@
   --color-text-on-dark: #f7f5f0;
   --color-white: #ffffff;
 
+  /* Scrims oscuros del Hero */
+  --scrim-ink-strong: rgba(20, 17, 15, 0.86);
+  --scrim-ink-mid: rgba(20, 17, 15, 0.56);
+  --scrim-ink-soft: rgba(20, 17, 15, 0.22);
+
   /* Bordes (1px al 12% de opacidad) */
   --border-subtle-12: rgba(33, 25, 21, 0.12);
   --border-lake: #004269;
@@ -37,6 +42,7 @@
 
   /* Escala tipográfica */
   --text-xs: 0.75rem;    /* 12px */
+  --text-2xs: 0.8125rem; /* 13px */
   --text-sm: 0.875rem;   /* 14px */
   --text-md: 0.9375rem;  /* 15px */
   --text-base: 1rem;     /* 16px */
@@ -68,6 +74,16 @@
   --container-max: 1200px;
   --container-gutter: 24px;
   --grid-gap: 24px;
+
+  /* Escala de espaciado */
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
 
   /* Espaciado vertical por ritmo editorial */
   --space-nav-to-hero: 64px;

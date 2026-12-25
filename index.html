@@ -48,7 +48,7 @@
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
-    <link rel="apple-touch-icon" href="assets/icons/favicon.svg" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -116,28 +116,43 @@
         <section class="hero-section" id="el-lugar" aria-labelledby="hero-title">
             <div class="hero-stage">
                 <div class="hero-bg">
-                    <img src="assets/img/hero-lago-rapel.jpg" alt="Muelle y vista del Lago Rapel en Sector 1"
-                        class="hero-bg-img" width="750" height="1000" decoding="async" fetchpriority="high" />
+                    <picture>
+                        <source srcset="assets/img/hero-lago-rapel.webp" type="image/webp" />
+                        <img src="assets/img/hero-lago-rapel.jpg" alt="Muelle y vista del Lago Rapel en Sector 1"
+                            class="hero-bg-img" width="750" height="1000" decoding="async" fetchpriority="high" />
+                    </picture>
                 </div>
                 <div class="hero-overlay" aria-hidden="true"></div>
 
                 <div class="container hero-stage-inner">
                     <div class="hero-content">
-                        <p class="eyebrow hero-eyebrow">SECTOR 1 · EL MANZANO · LAGO RAPEL</p>
-                        <h1 id="hero-title">Acampa frente al Lago Rapel y desconéctate de verdad.</h1>
+                        <h1 id="hero-title">Camping y cabañas frente al Lago Rapel.</h1>
                         <p class="hero-lead">
-                            Sitios con sombra natural, cabañas equipadas y acceso directo al lago en El Manzano, Lago Rapel, Las Cabras.
+                            Sitios con sombra natural, quinchos con luz, muelle y cabañas equipadas en El Manzano, Lago
+                            Rapel, Las Cabras.
                         </p>
 
                         <div class="hero-actions">
                             <a href="tel:+56985823822" class="btn btn-light">
-                                <img src="assets/icons/blue-phone-icon.svg" alt="" class="btn-icon" aria-hidden="true" />
+                                <img src="assets/icons/blue-phone-icon.svg" alt="" class="btn-icon"
+                                    aria-hidden="true" />
                                 <span>Llama ya</span>
                             </a>
                             <a href="#como-llegar" class="btn btn-hero-ghost">
-                                <img src="assets/icons/white-map-pin-icon.svg" alt="" class="btn-icon" aria-hidden="true" />
+                                <img src="assets/icons/white-map-pin-icon.svg" alt="" class="btn-icon"
+                                    aria-hidden="true" />
                                 <span>Cómo llegar</span>
                             </a>
+                        </div>
+
+                        <div class="hero-trust">
+                            <span class="hero-trust-rating">5★ en Google Maps</span>
+                            <span aria-hidden="true">·</span>
+                            <a href="tel:+56985823822" class="hero-phone-text">Tel. +56 9 8582 3822</a>
+                            <button type="button" class="copy-phone-btn" data-copy-phone="+56985823822"
+                                aria-label="Copiar número de teléfono +56 9 8582 3822">
+                                Copiar número
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -171,17 +186,20 @@
                     <p class="eyebrow">MODALIDADES DE ESTADÍA</p>
                     <h2 id="modalidades-title">Elige cómo quieres vivir el Lago Rapel</h2>
                     <p class="section-subtitle">
-                        Opciones pensadas tanto para quienes buscan acampar bajo la sombra como para quienes prefieren
-                        la comodidad de una cabaña equipada.
+                        Elige sitio de camping bajo la sombra o cabaña equipada, ambos con estacionamiento y acceso
+                        directo al lago.
                     </p>
                 </header>
 
                 <div class="modalities-grid">
                     <article class="card modality-card">
                         <figure class="card-media media-frame">
-                            <img src="assets/img/sitios-camping.jpg"
-                                alt="Sitios de camping con sombra y árboles junto al agua" width="750" height="1000"
-                                loading="lazy" decoding="async" />
+                            <picture>
+                                <source srcset="assets/img/sitios-camping.webp" type="image/webp" />
+                                <img src="assets/img/sitios-camping.jpg"
+                                    alt="Sitios de camping con sombra y árboles junto al agua" width="750" height="1000"
+                                    loading="lazy" decoding="async" />
+                            </picture>
                         </figure>
                         <div class="card-body">
                             <div class="badge-group">
@@ -207,7 +225,7 @@
                                     <span>Baños, duchas con agua caliente y acceso al lago</span>
                                 </li>
                             </ul>
-                            <p class="card-note">Consulta tarifas por persona/día</p>
+                            <p class="card-note">Consulta tarifas por persona/día · +56 9 8582 3822</p>
                             <a href="tel:+56985823822" class="btn btn-primary btn-block">
                                 <img src="assets/icons/phone-icon.svg" alt="" class="btn-icon" aria-hidden="true" />
                                 <span>Llama ya</span>
@@ -217,9 +235,12 @@
 
                     <article class="card modality-card">
                         <figure class="card-media media-frame">
-                            <img src="assets/img/cabanas-equipadas.jpg"
-                                alt="Cabañas equipadas en Sector 1 Camping Angostura" width="750" height="1000"
-                                loading="lazy" decoding="async" />
+                            <picture>
+                                <source srcset="assets/img/cabanas-equipadas.webp" type="image/webp" />
+                                <img src="assets/img/cabanas-equipadas.jpg"
+                                    alt="Cabañas equipadas en Sector 1 Camping Angostura" width="750" height="1000"
+                                    loading="lazy" decoding="async" />
+                            </picture>
                         </figure>
                         <div class="card-body">
                             <div class="badge-group">
@@ -245,7 +266,7 @@
                                     <span>Estacionamiento y acceso directo al lago</span>
                                 </li>
                             </ul>
-                            <p class="card-note">Consulta disponibilidad y capacidad</p>
+                            <p class="card-note">Consulta disponibilidad y capacidad · +56 9 8582 3822</p>
                             <a href="tel:+56985823822" class="btn btn-primary btn-block">
                                 <img src="assets/icons/phone-icon.svg" alt="" class="btn-icon" aria-hidden="true" />
                                 <span>Llama ya</span>
@@ -263,7 +284,7 @@
                     <p class="eyebrow">EQUIPAMIENTO DEL RECINTO</p>
                     <h2 id="equipamiento-title">Todo lo que necesitas para descansar junto al lago</h2>
                     <p class="section-subtitle">
-                        Instalaciones pensadas para que disfrutes con calma, limpieza y seguridad en cada estadía.
+                        Todo listo para pasar el día o el fin de semana frente al agua sin complicaciones.
                     </p>
                 </header>
 
@@ -353,58 +374,78 @@
                         aria-pressed="false">Cabañas</button>
                 </div>
 
+                <p class="sr-only" id="gallery-status" aria-live="polite"></p>
+
                 <div class="gallery-grid">
                     <figure class="gallery-item" data-category="agua">
                         <button type="button" class="gallery-trigger"
                             aria-label="Ampliar foto: Vista panorámica del Lago Rapel con reflejos en el agua y cerros al fondo">
-                            <img src="assets/img/galeria-agua-1.png"
-                                alt="Vista panorámica del Lago Rapel con reflejos en el agua y cerros al fondo"
-                                width="628" height="360" loading="lazy" decoding="async" />
+                            <picture>
+                                <source srcset="assets/img/galeria-agua-1.webp" type="image/webp" />
+                                <img src="assets/img/galeria-agua-1.png"
+                                    alt="Vista panorámica del Lago Rapel con reflejos en el agua y cerros al fondo"
+                                    width="628" height="360" loading="lazy" decoding="async" />
+                            </picture>
                             <span class="gallery-zoom-hint" aria-hidden="true">Ampliar</span>
                         </button>
                     </figure>
                     <figure class="gallery-item" data-category="camping">
                         <button type="button" class="gallery-trigger"
                             aria-label="Ampliar foto: Sitio de camping con toldo, mesa, quincho y vista al lago">
-                            <img src="assets/img/galeria-camping-2.jpg"
-                                alt="Sitio de camping con toldo, mesa, quincho y vista al lago" width="750"
-                                height="1000" loading="lazy" decoding="async" />
+                            <picture>
+                                <source srcset="assets/img/galeria-camping-2.webp" type="image/webp" />
+                                <img src="assets/img/galeria-camping-2.jpg"
+                                    alt="Sitio de camping con toldo, mesa, quincho y vista al lago" width="750"
+                                    height="1000" loading="lazy" decoding="async" />
+                            </picture>
                             <span class="gallery-zoom-hint" aria-hidden="true">Ampliar</span>
                         </button>
                     </figure>
                     <figure class="gallery-item" data-category="camping">
                         <button type="button" class="gallery-trigger"
                             aria-label="Ampliar foto: Zona de camping con árboles frondosos, pasto y toldos">
-                            <img src="assets/img/galeria-camping-1.jpg"
-                                alt="Zona de camping con árboles frondosos, pasto y toldos" width="750" height="1000"
-                                loading="lazy" decoding="async" />
+                            <picture>
+                                <source srcset="assets/img/galeria-camping-1.webp" type="image/webp" />
+                                <img src="assets/img/galeria-camping-1.jpg"
+                                    alt="Zona de camping con árboles frondosos, pasto y toldos" width="750"
+                                    height="1000" loading="lazy" decoding="async" />
+                            </picture>
                             <span class="gallery-zoom-hint" aria-hidden="true">Ampliar</span>
                         </button>
                     </figure>
                     <figure class="gallery-item" data-category="cabanas">
                         <button type="button" class="gallery-trigger"
                             aria-label="Ampliar foto: Dormitorio matrimonial con luz natural en cabaña">
-                            <img src="assets/img/galeria-cabanas-2.jpg"
-                                alt="Dormitorio matrimonial con luz natural en cabaña" width="750" height="1000"
-                                loading="lazy" decoding="async" />
+                            <picture>
+                                <source srcset="assets/img/galeria-cabanas-2.webp" type="image/webp" />
+                                <img src="assets/img/galeria-cabanas-2.jpg"
+                                    alt="Dormitorio matrimonial con luz natural en cabaña" width="750" height="1000"
+                                    loading="lazy" decoding="async" />
+                            </picture>
                             <span class="gallery-zoom-hint" aria-hidden="true">Ampliar</span>
                         </button>
                     </figure>
                     <figure class="gallery-item" data-category="cabanas">
                         <button type="button" class="gallery-trigger"
                             aria-label="Ampliar foto: Cocina y comedor equipados en cabaña de Sector 1">
-                            <img src="assets/img/galeria-cabanas-1.jpg"
-                                alt="Cocina y comedor equipados en cabaña de Sector 1" width="750" height="1000"
-                                loading="lazy" decoding="async" />
+                            <picture>
+                                <source srcset="assets/img/galeria-cabanas-1.webp" type="image/webp" />
+                                <img src="assets/img/galeria-cabanas-1.jpg"
+                                    alt="Cocina y comedor equipados en cabaña de Sector 1" width="750" height="1000"
+                                    loading="lazy" decoding="async" />
+                            </picture>
                             <span class="gallery-zoom-hint" aria-hidden="true">Ampliar</span>
                         </button>
                     </figure>
                     <figure class="gallery-item" data-category="agua">
                         <button type="button" class="gallery-trigger"
                             aria-label="Ampliar foto: Lago Rapel con kayak y muelle frente a los cerros">
-                            <img src="assets/img/galeria-agua-2.png"
-                                alt="Lago Rapel con kayak y muelle frente a los cerros" width="628" height="360"
-                                loading="lazy" decoding="async" />
+                            <picture>
+                                <source srcset="assets/img/galeria-agua-2.webp" type="image/webp" />
+                                <img src="assets/img/galeria-agua-2.png"
+                                    alt="Lago Rapel con kayak y muelle frente a los cerros" width="628" height="360"
+                                    loading="lazy" decoding="async" />
+                            </picture>
                             <span class="gallery-zoom-hint" aria-hidden="true">Ampliar</span>
                         </button>
                     </figure>
@@ -417,7 +458,7 @@
             <div class="container">
                 <header class="section-header">
                     <p class="eyebrow">LO QUE DICEN NUESTROS VISITANTES</p>
-                    <h2 id="testimonios-title">Experiencias inolvidables en El Manzano</h2>
+                    <h2 id="testimonios-title">Opiniones reales de quienes nos visitan</h2>
                     <p class="section-subtitle">
                         Familias y viajeros que eligen la tranquilidad del lago y el buen trato.
                     </p>
@@ -531,7 +572,7 @@
             <div class="container location-grid">
                 <div class="location-info">
                     <p class="eyebrow">CÓMO LLEGAR</p>
-                    <h2 id="location-title">Encuentra tu refugio en Lago Rapel</h2>
+                    <h2 id="location-title">Cómo llegar a El Manzano, Las Cabras</h2>
                     <p class="location-description">
                         Estamos ubicados en el sector El Manzano, comuna de Las Cabras. El camino es transitable todo el
                         año y la ruta está señalizada.

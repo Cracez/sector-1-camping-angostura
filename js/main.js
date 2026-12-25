@@ -6,6 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const filterButtons = Array.from(document.querySelectorAll(".filter-pill"));
   const galleryGrid = document.querySelector(".gallery-grid");
   const galleryItems = Array.from(document.querySelectorAll(".gallery-item"));
+  const galleryStatus = document.getElementById("gallery-status");
 
   if (filterGroup && galleryGrid) {
     filterGroup.addEventListener("click", (event) => {
@@ -13,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!button) return;
 
       const selectedFilter = button.dataset.filter;
+      const filterLabel = button.textContent.replace(/\s+/g, " ").trim();
 
       filterButtons.forEach((btn) => {
         const isActive = btn === button;
@@ -22,10 +24,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       galleryGrid.classList.toggle("is-filtered", selectedFilter !== "all");
 
+      let visibleCount = 0;
       galleryItems.forEach((item) => {
         const shouldShow = selectedFilter === "all" || item.dataset.category === selectedFilter;
 
         if (shouldShow) {
+          visibleCount += 1;
           item.classList.remove("is-hidden");
           item.classList.add("is-revealed");
           if (!prefersReducedMotion) {
@@ -38,6 +42,13 @@ document.addEventListener("DOMContentLoaded", () => {
           item.classList.add("is-hidden");
         }
       });
+
+      if (galleryStatus) {
+        galleryStatus.textContent =
+          selectedFilter === "all"
+            ? `Mostrando las ${visibleCount} fotos de la galería.`
+            : `Mostrando ${visibleCount} ${visibleCount === 1 ? "foto" : "fotos"} en ${filterLabel}.`;
+      }
     });
   }
 
@@ -87,6 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
       visibleImages = getVisibleImages();
       const clickedIndex = visibleImages.indexOf(img);
       renderLightboxImage(clickedIndex >= 0 ? clickedIndex : 0);
+      document.body.classList.add("is-modal-open");
       lightbox.showModal();
     });
 
@@ -120,6 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     lightbox.addEventListener("close", () => {
+      document.body.classList.remove("is-modal-open");
       lightboxImg.removeAttribute("src");
       lightboxImg.alt = "";
       lightboxCaption.textContent = "";
@@ -347,5 +360,29 @@ document.addEventListener("DOMContentLoaded", () => {
       categoria_contacto: "contacto",
       etiqueta_boton: contactLink.textContent.trim() || (isPhone ? "Llama ya" : "WhatsApp"),
     });
+  });
+
+  // 9. Botón para copiar número telefónico en escritorio
+  document.addEventListener("click", (event) => {
+    const copyBtn = event.target.closest(".copy-phone-btn");
+    if (!copyBtn) return;
+
+    const rawPhone = copyBtn.dataset.copyPhone || "+56985823822";
+    const originalLabel = copyBtn.dataset.originalLabel || copyBtn.textContent.trim();
+    copyBtn.dataset.originalLabel = originalLabel;
+
+    const showCopiedFeedback = () => {
+      copyBtn.textContent = "¡Copiado!";
+      copyBtn.classList.add("is-copied");
+      clearTimeout(copyBtn._copyTimer);
+      copyBtn._copyTimer = setTimeout(() => {
+        copyBtn.textContent = originalLabel;
+        copyBtn.classList.remove("is-copied");
+      }, 2000);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(rawPhone).then(showCopiedFeedback).catch(() => {});
+    }
   });
 });
